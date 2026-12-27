@@ -1,12 +1,15 @@
-# Flawless Loop — AdTech: the optimization loop
+# Ad Optimization Loop
 
-A strategist's cockpit over twelve seeded live ads. Performance events stream in continuously,
-every number on screen is derived from the persisted event stream, late-arriving conversions are
-credited to the creative that earned them and visibly restate the numbers they land in, and six
-levers change what the world does next.
+A real-time dashboard for running live ads as experiments. Every number on screen can be traced
+back to the stored event log.
 
-Built to the brief in [`docs/BRIEF.md`](docs/BRIEF.md). Every design choice is recorded, with its
-alternatives and what it forecloses, in [`docs/DECISIONS.md`](docs/DECISIONS.md) — 73 ratified
+- **Event log:** append-only, with projections that can be rebuilt from scratch
+- **Attribution:** late conversions are credited to the ad that earned them, and past numbers update visibly
+- **Stack:** TypeScript, Node.js, SQLite, 168 tests
+
+Built as a take-home project and published with the company's permission. "The brief" below means
+the original assignment, which is not included in this repo. Every design choice is recorded, with
+its alternatives and what it forecloses, in [`docs/DECISIONS.md`](docs/DECISIONS.md): 73 ratified
 decisions, referenced from here as **D*n***.
 
 ---
@@ -133,7 +136,7 @@ Grouped by what the brief asks for. **If you read four things:**
 
 **Beyond this file:** [`docs/DEMO_SCRIPT.md`](docs/DEMO_SCRIPT.md) is the 15-minute walkthrough plus
 the ten hardest questions a reviewer could ask; [`docs/DEMO.md`](docs/DEMO.md) is the full 20–25
-minute version that was followed cold in a browser; [`docs/BRIEF.md`](docs/BRIEF.md) is the brief.
+minute version that was followed cold in a browser.
 
 ---
 
@@ -775,9 +778,8 @@ build. Nothing here is a bug report — a bug is something we would fix.
 
 ## Extensions to the brief's contracts
 
-The brief invites extension and requires it be called out. This register is **assembled from**
-[`docs/BRIEF_GAPS.md`](docs/BRIEF_GAPS.md) § Extensions, which is the source of record and carries
-the full reasoning per row. Three dispositions, and only the first is an extension:
+The brief invites extension and requires it be called out. This register was assembled from
+an audit of the brief that is not included in this repo. Three dispositions, and only the first is an extension:
 
 - **Extended** — a field, type or variant the brief does not have. Fifteen.
 - **Narrowed** — something the brief declares that we removed or restricted. **We do none.**
@@ -1604,8 +1606,6 @@ never been shown live, only delivery going to zero and back, and this file does 
 
 | Path | What is in it |
 |---|---|
-| `docs/BRIEF.md` | The brief. The source of truth, read rather than recalled. |
-| `docs/BRIEF_GAPS.md` | 52 audit findings (G01–G52) against the brief, the extensions register (E1–E15, I1–I20), and §H — contradictions found in **our own** design documents. |
 | `docs/DECISIONS.md` | D1–D73, each with its options, what was chosen, the rationale in the human's words, its consequences, and **what it forecloses**. The index table at the top is the one-line-each view. |
 | `docs/SCOPE.md` | What is real, what is sketched, what is cut, ordered cheapest-to-reinstate-first. §2–§4 is the block copied into this file. |
 | `docs/DESIGN.md` | The data model, the DDL, the persistence boundary, late conversions end to end, the fold, the reverse join, traceability. |
